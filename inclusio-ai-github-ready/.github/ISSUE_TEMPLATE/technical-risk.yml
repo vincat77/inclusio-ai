@@ -1,0 +1,26 @@
+name: Technical risk
+description: Rischio tecnico da valutare nel registro BMAD
+title: "[Risk] "
+labels: ["risk", "architecture"]
+body:
+  - type: textarea
+    id: rischio
+    attributes:
+      label: Rischio
+    validations:
+      required: true
+  - type: dropdown
+    id: severita
+    attributes:
+      label: Severità
+      options:
+        - bassa
+        - media
+        - alta
+        - critica
+    validations:
+      required: true
+  - type: textarea
+    id: mitigazione
+    attributes:
+      label: Mitigazione proposta

@@ -1,0 +1,12 @@
+flowchart LR
+    Family[Famiglia] --> UI[Blazor Web App]
+    UI --> API[ASP.NET Core API]
+    API --> SK[Semantic Kernel]
+    SK --> FL[Foundry Local]
+    SK --> Q[Qdrant]
+    SK --> MCP[MCP Tool Gateway]
+    API --> PG[(PostgreSQL)]
+    API --> FS[(Local encrypted file store)]
+    MCP --> DOC[Document Parser]
+    MCP --> EXP[DOCX/PDF Export]
+    Q --> KB[Knowledge Base]

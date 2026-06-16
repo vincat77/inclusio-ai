@@ -1,0 +1,12 @@
+flowchart TD
+    A[Fonti ufficiali e validate] --> B[Knowledge Importer]
+    B --> C[Chunking]
+    C --> D[Embedding locale]
+    D --> E[(Qdrant)]
+    F[Domanda famiglia] --> G[Query rewriting]
+    G --> H[Embedding query]
+    H --> E
+    E --> I[EvidencePack]
+    I --> J[LLM Foundry Local]
+    J --> K[Safety Review]
+    K --> L[Risposta con fonti]

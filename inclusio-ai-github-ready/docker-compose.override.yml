@@ -1,0 +1,19 @@
+services:
+  web:
+    volumes:
+      - ./src:/src:ro
+
+  api:
+    environment:
+      Logging__LogLevel__Default: Information
+      Logging__LogLevel__Microsoft.AspNetCore: Warning
+    volumes:
+      - ./knowledge-seed:/app/data/knowledge:ro
+
+  qdrant:
+    ports:
+      - "6333:6333"
+
+  postgres:
+    ports:
+      - "5432:5432"

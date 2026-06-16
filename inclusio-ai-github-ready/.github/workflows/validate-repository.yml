@@ -1,0 +1,45 @@
+name: Validate repository
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JSON schemas
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          ok = True
+          for path in pathlib.Path('schemas').glob('*.json'):
+              try:
+                  json.loads(path.read_text())
+                  print(f'OK {path}')
+              except Exception as ex:
+                  ok = False
+                  print(f'ERROR {path}: {ex}')
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: Validate docker compose syntax
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.override.yml config >/tmp/docker-compose.out
+          cat /tmp/docker-compose.out | head -80
+
+      - name: Run technical validation script
+        run: |
+          chmod +x scripts/validate-technical-stack.sh || true
+          bash scripts/validate-technical-stack.sh || true
+
+      - name: Check forbidden local env files
+        run: |
+          if find . -name '.env' -o -name '.env.local' | grep -q .; then
+            echo 'Forbidden env file found'
+            exit 1
+          fi

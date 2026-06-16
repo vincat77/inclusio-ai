@@ -1,0 +1,29 @@
+name: Knowledge source
+description: Fonte normativa, procedurale o associativa da valutare per il RAG
+title: "[Knowledge] "
+labels: ["knowledge", "rag"]
+body:
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Titolo o URL della fonte.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo fonte
+      options:
+        - normativa
+        - procedura
+        - giurisprudenza
+        - associazione
+        - modello lettera
+        - caso anonimizzato
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note

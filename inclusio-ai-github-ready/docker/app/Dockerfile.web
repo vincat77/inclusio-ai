@@ -1,0 +1,15 @@
+# Placeholder architetturale per Codex dopo GO_BUILD.
+# Previsto: Blazor Web App su ASP.NET Core 9.
+
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+COPY . .
+# RUN dotnet restore src/InclusioAI.Web/InclusioAI.Web.csproj
+# RUN dotnet publish src/InclusioAI.Web/InclusioAI.Web.csproj -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+WORKDIR /app
+EXPOSE 8080
+# COPY --from=build /app/publish .
+# ENTRYPOINT ["dotnet", "InclusioAI.Web.dll"]
+ENTRYPOINT ["sh", "-c", "echo 'InclusioAI.Web non ancora generata. Eseguire GO_BUILD prima della build Docker.' && sleep infinity"]

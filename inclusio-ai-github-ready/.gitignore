@@ -1,0 +1,50 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+
+# Logs
+logs/
+*.log
+
+# Docker volumes / local data
+_data/
+data/
+qdrant_storage/
+postgres_data/
+uploads/
+
+# Python tooling if used for scripts
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# Temporary files
+.tmp/
+tmp/

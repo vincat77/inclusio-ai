@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FamilyCaseDraft",
+  "type": "object",
+  "required": [
+    "caseId",
+    "summary",
+    "stage",
+    "documents",
+    "privacyLevel"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "studentAlias": {
+      "type": "string"
+    },
+    "schoolGrade": {
+      "type": "string"
+    },
+    "territory": {
+      "type": "object",
+      "properties": {
+        "region": {
+          "type": "string"
+        },
+        "municipality": {
+          "type": "string"
+        }
+      }
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "initial_difficulty",
+        "evaluation",
+        "certification",
+        "cis",
+        "pei",
+        "support_hours",
+        "oepac_caa",
+        "glo",
+        "conflict",
+        "external_support"
+      ]
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sensitiveDataPresent": {
+      "type": "boolean"
+    },
+    "privacyLevel": {
+      "type": "string",
+      "enum": [
+        "anonymous",
+        "pseudonymous",
+        "identified"
+      ]
+    },
+    "missingInformation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+flowchart LR
+    U[Browser famiglia / operatore] --> N[Nginx opzionale]
+    U --> W[web - Blazor]
+    N --> W
+    N --> A[api - ASP.NET Core]
+    W --> A
+    A --> SK[Semantic Kernel]
+    SK --> QA[Qdrant RAG]
+    A --> PG[PostgreSQL]
+    A --> EM[embeddings service]
+    A --> IDX[worker-indexer]
+    A --> FL[Foundry Local host endpoint]
+    IDX --> QA
+    IDX --> PG
+    EM --> QA

@@ -1,0 +1,23 @@
+flowchart TD
+    A[Utente famiglia] --> B[Family Intake Agent]
+    B --> C[Case Router Agent]
+    C --> D{Scenario}
+    D --> E[Normative Research Agent]
+    D --> F[Document Analyzer Agent]
+    D --> G[PEI/CIS Specialist]
+    D --> H[OEPAC/CAA Specialist]
+    D --> I[Association Finder]
+    E --> J[EvidencePack]
+    F --> K[DocumentFacts]
+    G --> L[Findings]
+    H --> L
+    I --> M[SupportOptions]
+    J --> N[Planner Agent]
+    K --> N
+    L --> N
+    M --> N
+    N --> O[ActionPlan]
+    O --> P[Letter Draft Agent]
+    O --> Q[Safety & Legal Review Agent]
+    P --> Q
+    Q --> R[Risposta finale con fonti]

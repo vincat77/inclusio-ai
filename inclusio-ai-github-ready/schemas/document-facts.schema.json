@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DocumentFacts",
+  "type": "object",
+  "properties": {
+    "documentId": {
+      "type": "string"
+    },
+    "documentType": {
+      "type": "string",
+      "enum": [
+        "pei",
+        "cis",
+        "glo_minutes",
+        "school_communication",
+        "municipality_communication",
+        "other"
+      ]
+    },
+    "documentDate": {
+      "type": "string"
+    },
+    "supportHoursRequested": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "supportHoursAssigned": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "oepacHoursRequested": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "oepacHoursAssigned": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "caaMentioned": {
+      "type": "boolean"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "facilitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unclearSections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

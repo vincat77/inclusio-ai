@@ -1,0 +1,29 @@
+name: BMAD story
+description: Nuova storia o capability da modellare con BMAD
+title: "[BMAD] "
+labels: ["bmad", "story"]
+body:
+  - type: textarea
+    id: contesto
+    attributes:
+      label: Contesto
+      description: Descrivere il bisogno della famiglia o dell'operatore.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome atteso
+      description: Cosa deve produrre il sistema.
+    validations:
+      required: true
+  - type: textarea
+    id: agenti
+    attributes:
+      label: Agenti coinvolti
+      description: Indicare gli agenti BMAD interessati.
+  - type: textarea
+    id: sicurezza
+    attributes:
+      label: Rischi privacy/safety
+      description: Indicare dati sensibili, rischi legali o rischi di hallucination.

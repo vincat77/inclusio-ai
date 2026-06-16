@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ActionPlan",
+  "type": "object",
+  "required": [
+    "situation",
+    "documentsToCheck",
+    "nextSteps",
+    "sources"
+  ],
+  "properties": {
+    "situation": {
+      "type": "string"
+    },
+    "documentsToCheck": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nextSteps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order": {
+            "type": "integer"
+          },
+          "action": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "draftAvailable": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "humanSupportSuggested": {
+      "type": "boolean"
+    },
+    "disclaimerLevel": {
+      "type": "string",
+      "enum": [
+        "none",
+        "light",
+        "strong"
+      ]
+    }
+  }
+}

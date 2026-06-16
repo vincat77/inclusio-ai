@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CaseClassification",
+  "type": "object",
+  "required": [
+    "scenario",
+    "confidence",
+    "agentsToInvoke"
+  ],
+  "properties": {
+    "scenario": {
+      "type": "string"
+    },
+    "secondaryScenarios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "agentsToInvoke": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "needsHumanSupport": {
+      "type": "boolean"
+    }
+  }
+}
